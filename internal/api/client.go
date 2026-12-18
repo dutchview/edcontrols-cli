@@ -1662,6 +1662,8 @@ func (c *Client) CreateFile(opts CreateFileOptions) (*CreateFileResponse, error)
 		"channelId": channelID,
 		"job":       nil,
 		"time":      timeOnly,
+		// In the body: a query string, and with it this signed URL, ends up in the access log of every proxy.
+		"fileUrl": opts.FileURL,
 	}
 
 	if opts.Tags == nil {
@@ -1675,7 +1677,6 @@ func (c *Client) CreateFile(opts CreateFileOptions) (*CreateFileResponse, error)
 
 	// Build the endpoint with query parameters
 	params := url.Values{}
-	params.Set("fileUrl", opts.FileURL)
 	params.Set("uploadedName", opts.UploadedName)
 
 	endpoint := fmt.Sprintf("/api/v2/data/file/%s?%s", url.PathEscape(opts.Database), params.Encode())
